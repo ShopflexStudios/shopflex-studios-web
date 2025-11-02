@@ -1,0 +1,21 @@
+/* Responsive fixes for testimonial swiper arrows and slides on mobile */
+@media (max-width: 640px) {
+  .testimonial-swiper .swiper-button-next,
+  .testimonial-swiper .swiper-button-prev {
+    width: 24px;
+    height: 24px;
+    background-color: #2a2a2a;
+  }
+
+  .testimonial-swiper .swiper-button-next {
+    right: 4px;
+  }
+
+  .testimonial-swiper .swiper-button-prev {
+    left: 4px;
+  }
+
+  .testimonial-swiper .swiper-slide > div {
+    max-width: 80%;
+  }
+}

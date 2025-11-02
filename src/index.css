@@ -1,0 +1,482 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0a0a;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888888;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-all duration-300 transform hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-black transition-all duration-300;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-12;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent;
+  }
+
+  .card-hover {
+    @apply transform transition-all duration-300 hover:shadow-2xl;
+  }
+
+  .overlay-dark {
+    @apply absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
+
+/* Custom animations for GSAP */
+.gsap-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.gsap-slide-left {
+  opacity: 0;
+  transform: translateX(-50px);
+}
+
+.gsap-slide-right {
+  opacity: 0;
+  transform: translateX(50px);
+}
+
+.gsap-scale {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* Burger menu animation */
+.burger-line {
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.burger-open .burger-line:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.burger-open .burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-open .burger-line:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile menu slide animation */
+.mobile-menu-enter {
+  transform: translateX(-100%);
+}
+
+.mobile-menu-enter-active {
+  transform: translateX(0);
+  transition: transform 0.3s ease-out;
+}
+
+.mobile-menu-exit {
+  transform: translateX(0);
+}
+
+.mobile-menu-exit-active {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in;
+}
+
+/* Swiper carousel navigation arrows */
+.swiper-button-next,
+.swiper-button-prev {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 1024px) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color: #2a2a2a;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Swiper carousel slide styling */
+.testimonial-swiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.testimonial-swiper .swiper-slide > div {
+  max-width: 90%;
+  width: 100%;
+  max-width: 320px;
+  min-height: 360px; /* fixed min height for uniform card size */
+}
+
+@media (max-width: 480px) {
+  .testimonial-swiper .swiper-slide > div {
+    max-width: 280px;
+    min-height: 320px; /* smaller fixed min height for small screens */
+  }
+}
+
+/* Mailchimp form overrides */
+#mc_embed_signup {
+  background: transparent;
+  clear: left;
+  font: 14px 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  width: 100%;
+}
+
+#mc_embed_signup form {
+  display: block;
+  position: relative;
+}
+
+#mc_embed_signup h2 {
+  font-weight: bold;
+  padding: 0;
+  margin: 15px 0;
+  font-size: 1.4em;
+  color: #ffffff;
+}
+
+#mc_embed_signup input {
+  border: 1px solid #444;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-indent: 5px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+
+#mc_embed_signup input:focus {
+  border-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+#mc_embed_signup input[type="email"] {
+  border: 1px solid #444;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  text-indent: 5px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+}
+
+#mc_embed_signup input[type=checkbox] {
+  -webkit-appearance: checkbox;
+  margin-right: 5px;
+}
+
+#mc_embed_signup input[type=radio] {
+  -webkit-appearance: radio;
+  margin-right: 5px;
+}
+
+#mc_embed_signup .button, #mc_embed_signup input[type="submit"] {
+  clear: both;
+  background-color: #ffffff;
+  border: 0 none;
+  border-radius: 9999px;
+  letter-spacing: .03em;
+  color: #000000;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  height: 48px;
+  line-height: 48px;
+  margin: 0 5px 10px 0;
+  padding: 0 32px;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: top;
+  white-space: nowrap;
+  width: auto;
+  transition: all 0.3s ease-in-out;
+  transform: translateZ(0);
+}
+
+#mc_embed_signup .button:hover, #mc_embed_signup input[type="submit"]:hover {
+  background-color: #e0e0e0;
+  transform: scale(1.05);
+}
+
+#mc_embed_signup .clear.foot {
+  text-align: center;
+  margin-top: 10px;
+}
+
+#mc_embed_signup .small-meta {
+  font-size: 11px;
+}
+
+#mc_embed_signup .nowrap {
+  white-space: nowrap;
+}
+
+#mc_embed_signup .clear {
+  clear: none;
+  display: inline;
+}
+
+#mc_embed_signup label {
+  display: block;
+  font-size: 14px;
+  padding-bottom: 8px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+#mc_embed_signup .asterisk {
+  color: #e85c41;
+  font-size: 150%;
+}
+
+#mc_embed_signup .mc-field-group {
+  margin-bottom: 16px;
+}
+
+#mc_embed_signup .mc-field-group.input-group ul {
+  margin: 0;
+  padding: 5px 0;
+  list-style: none;
+}
+
+#mc_embed_signup .mc-field-group.input-group ul li {
+  display: block;
+  padding: 3px 0;
+  margin: 0;
+}
+
+#mc_embed_signup .mc-field-group.input-group label {
+  display: inline;
+}
+
+#mc_embed_signup .mc-field-group.select-group select {
+  margin: 5px 0;
+  width: 90%;
+  padding: 5px 0;
+}
+
+#mc_embed_signup .datefield, #mc_embed_signup .phonefield-us {
+  padding: 5px 0;
+}
+
+#mc_embed_signup .datefield input, #mc_embed_signup .phonefield-us input {
+  display: inline;
+  width: 60px;
+  margin: 0 2px;
+  letter-spacing: 1px;
+  text-align: center;
+  padding: 5px 0 3px 0;
+}
+
+#mc_embed_signup .phonefield-us .phonearea input, #mc_embed_signup .phonefield-us .phonedetail1 input {
+  width: 40px;
+}
+
+#mc_embed_signup .datefield .monthfield input, #mc_embed_signup .datefield .dayfield input {
+  width: 30px;
+}
+
+#mc_embed_signup .datefield .yearfield input {
+  width: 60px;
+}
+
+#mc_embed_signup .indicates-required {
+  text-align: right;
+  font-size: 11px;
+  margin-right: 4%;
+  color: #999999;
+}
+
+#mc_embed_signup .asterisk {
+  color: #e85c41;
+  font-size: 150%;
+}
+
+#mc_embed_signup .mc-field-group {
+  width: 100%;
+  padding-bottom: 3%;
+  min-height: 50px;
+}
+
+#mc_embed_signup .mc-field-group.clearfix {
+  clear: both;
+}
+
+#mc_embed_signup .valueChanged {
+  border: 1px solid #1da1f2 !important;
+}
+
+#mc_embed_signup .hidden-from-view {
+  position: absolute;
+  left: -5000px;
+}
+
+#mc_embed_signup #mce-error-response, #mc_embed_signup #mce-success-response {
+  display: none;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#mc_embed_signup #mce-error-response {
+  background-color: #fee;
+  color: #e85c41;
+  border: 1px solid #e85c41;
+}
+
+#mc_embed_signup #mce-success-response {
+  background-color: #e3f2e1;
+  color: #27ae60;
+  border: 1px solid #27ae60;
+}
+
+#mc_embed_signup .mc-field-group ul {
+  margin: 0;
+  padding: 0;
+}
+
+#mc_embed_signup .mc-field-group li {
+  list-style: none;
+  margin-bottom: 10px;
+}
+
+#mc_embed_signup .mc-field-group li label {
+  font-weight: normal;
+  margin-left: 5px;
+  color: #ffffff;
+}
+
+#mc_embed_signup .mc-field-group .small-meta {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Responsive styles for Mailchimp form */
+@media (max-width: 768px) {
+  #mc_embed_signup .mc-field-group {
+    width: 100%;
+    float: none;
+    display: block;
+  }
+  
+  #mc_embed_signup .button {
+    width: 100%;
+  }
+}
